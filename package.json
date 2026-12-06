@@ -12,7 +12,7 @@
     "demo": "vite --mode demo",
     "start": "node server.js",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit",
-    "build": "npm run typecheck && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.ts",
+    "build": "node scripts/build.ts",
     "preview": "vite preview",
     "check:links": "node scripts/check-links.ts",
     "icons": "node scripts/generate-icons.ts"
