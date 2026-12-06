@@ -1,7 +1,24 @@
-# Apache / shared hosting (ignored by other hosts).
+# Apache / cPanel shared hosting (ignored by other hosts).
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 Options -Indexes
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Uncomment to force HTTPS if cPanel AutoSSL does not already redirect:
+  # RewriteCond %{HTTPS} !=on
+  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # Strip optional /fr/ prefix (French is served at the root)
+  RewriteRule ^fr/?(.*)$ /$1 [R=301,L]
+
+  # SPA fallback for /admin/* sub-routes (only /admin/index.html is prerendered)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^admin/ /admin/index.html [L]
+</IfModule>
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
@@ -10,6 +27,10 @@ Options -Indexes
   <FilesMatch "^admin">
     Header set X-Robots-Tag "noindex, nofollow"
   </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript application/json image/svg+xml
 </IfModule>
 
 <IfModule mod_expires.c>

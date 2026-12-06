@@ -63,7 +63,7 @@ Paramètres communs à tous les hébergeurs :
 
 **Option B — Cloudflare Pages ou Vercel.** Mêmes paramètres ; la page 404 (`dist/404.html`) est utilisée automatiquement.
 
-**Option C — Hébergement mutualisé (Apache / cPanel).** Exécuter `npm run build` en local, puis envoyer **le contenu** de `dist/` (y compris le fichier caché `.htaccess`) à la racine du site, par FTP ou par le gestionnaire de fichiers.
+**Option C — Hébergement mutualisé (Apache / cPanel).** Exécuter `npm run package:cpanel` en local : cela compile le site, vérifie les liens internes et génère `digione-cpanel.zip` (qui inclut bien le fichier caché `.htaccess`). Envoyer ensuite `digione-cpanel.zip` dans `public_html` via le gestionnaire de fichiers cPanel puis cliquer sur **Extract** (ou envoyer directement le contenu de `dist/`, `.htaccess` compris, par FTP).
 
 Ensuite :
 

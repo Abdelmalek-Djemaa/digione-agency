@@ -12,6 +12,7 @@
     "demo": "vite --mode demo",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit",
     "build": "npm run typecheck && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.ts",
+    "package:cpanel": "npm run build && npm run check:links && rm -f digione-cpanel.zip && (cd dist && zip -r ../digione-cpanel.zip .)",
     "preview": "vite preview",
     "check:links": "node scripts/check-links.ts",
     "icons": "node scripts/generate-icons.ts"
