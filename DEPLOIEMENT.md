@@ -63,7 +63,22 @@ Paramètres communs à tous les hébergeurs :
 
 **Option B — Cloudflare Pages ou Vercel.** Mêmes paramètres ; la page 404 (`dist/404.html`) est utilisée automatiquement.
 
-**Option C — Hébergement mutualisé (Apache / cPanel).** Exécuter `npm run package:cpanel` en local : cela compile le site, vérifie les liens internes et génère `digione-cpanel.zip` (qui inclut bien le fichier caché `.htaccess`). Envoyer ensuite `digione-cpanel.zip` dans `public_html` via le gestionnaire de fichiers cPanel puis cliquer sur **Extract** (ou envoyer directement le contenu de `dist/`, `.htaccess` compris, par FTP).
+**Option C — Hébergement mutualisé (Apache / cPanel).** Exécuter `npm run build` en local, puis envoyer **le contenu** de `dist/` (y compris le fichier caché `.htaccess`) à la racine du site, par FTP ou par le gestionnaire de fichiers.
+
+**Option D — cPanel (Application Node.js / Phusion Passenger).**
+Le fichier de démarrage `server.js` sert directement le build pré-rendu (`dist/`). Dans **cPanel → Setup Node.js App → Create Application** :
+- **Node.js version** : `22.23.5` (ou toute version `>= 22.18`)
+- **Application mode** : `Production`
+- **Application root** : dossier du projet sur le serveur (ex. `digione-agency`)
+- **Application URL** : votre domaine (ex. `digione-dz.com`)
+- **Application startup file** : `server.js`
+
+Ensuite, dans le terminal cPanel (ou l'environnement virtuel de l'app) :
+```bash
+npm install --include=dev
+npm run build
+```
+(`--include=dev` est nécessaire si `NODE_ENV=production` est actif, afin d'installer Vite et TypeScript pour le build.) Enfin, cliquer sur **Restart** dans cPanel.
 
 Ensuite :
 
