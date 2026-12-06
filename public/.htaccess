@@ -13,6 +13,10 @@ AddDefaultCharset UTF-8
   AddType application/manifest+json .webmanifest
 </IfModule>
 
+<FilesMatch "\.(js|mjs)$">
+  ForceType application/javascript
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
